@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .chat-container {
+            max-height: 100vh;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .user-message, .chatbot-message {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .user-message .user-avatar, .chatbot-message .bot-avatar {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 10px; /* Space between avatar and message */
+        }
+
+        .user-message .message, .chatbot-message .message {
+            padding: 10px 20px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .user-message .message {
+            background-color: #e9ecef;
+            color: black;
+        }
+
+        .chatbot-message .message {
+            background-color: #007bff;
+            color: white;
+            white-space: pre-wrap;
+        }
+
+        .chatbot-message.chat-error-msg .message {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .typing-indicator {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            animation: typing-bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing-bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 576px) {
+            .card {
+                width: 100%;
+                height: 100vh;
+            }
+            .user-message .message, .chatbot-message .message {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+
+<!-- Chatbox Container -->
+<div class="container-fluid" style="background-color: var(--header-bg)">
+    <div class="row">
+        <div class="col-2">
+            <a href="{% url 'home' %}" class="text-decoration-none">
+                <span><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></span>
+            </a>
+        </div>
+        <div class="col-10">
+            <a href="{% url 'home' %}" class="text-decoration-none">
+                <h2 class="text-center text-white py-3" id="p-h5">Personal Chatbot</h2>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid d-flex justify-content-center align-items-center" style="height: calc(100vh - 60px);">
+    <div class="card" style="height: 100%; display: flex; flex-direction: column; width: 100%; max-width: 800px;">
+        <div class="card-body chat-container" id="chatContainer" style="flex: 1; overflow-y: auto; overflow-x: hidden; max-height: calc(100vh - 150px);"
+             data-user-avatar="{% if profile.profile_image and profile.profile_image.name %}{{ profile.profile_image.url }}{% endif %}"
+             data-user-avatar-fallback="{% static 'Images/ivy-logo.png' %}"
+             data-bot-avatar="{% static 'Images/icon-bg.png' %}">
+	            {% for message in chat %}
+	            <!-- User Message -->
+	            <div class="user-message">
+	                {% if profile.profile_image and profile.profile_image.name != '' %}
+	                    <img src="{{ profile.profile_image.url }}" alt="User Avatar" class="user-avatar">
+	                {% else %}
+	                    <img src="{% static 'Images/ivy-logo.png' %}" alt="User Avatar" class="user-avatar" style="object-fit: contain; background: rgba(255, 255, 255, 0.9); padding: 5px; border-radius: 50%;">
+	                {% endif %}
+	                <div class="message">{{ message.question }}</div>
+	            </div>
+            <!-- Chatbot Message -->
+            <div class="chatbot-message">
+                <div class="message">{{ message.answer }}</div>
+                <img src="{% static 'Images/icon-bg.png' %}" alt="Bot Avatar" class="bot-avatar">
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Fixed bottom input bar for the message form -->
+        <div style="position: fixed; bottom: 0; left: 0; right: 0; background-color: #fff; padding: 10px; box-shadow: 0 -2px 5px rgba(0,0,0,0.1);">
+            <form action="{% url 'chatbot' %}" method="POST" class="container" id="chatForm">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" class="form-control" name="query" id="chatInput" placeholder="Type your message here..." required autocomplete="off">
+                    <button class="btn btn-primary" type="submit" id="chatSubmit" style="min-width: 48px;">
+                        <i class="bi bi-send-fill" id="sendIcon"></i>
+                        <span class="spinner-border spinner-border-sm d-none" id="sendSpinner" role="status" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeSwitch = document.getElementById('themeSwitch');
+        const body = document.body;
+
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            if (themeSwitch) themeSwitch.checked = true;
+        }
+
+        if (themeSwitch) {
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('.notification-item')) {
+                event.preventDefault();
+                const notificationItem = event.target.closest('.notification-item');
+                const notificationId = notificationItem.getAttribute('data-id');
+                const href = notificationItem.getAttribute('href');
+
+                fetch(`/home/?mark_as_read=${notificationId}`, {
+                    method: 'GET',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const badge = document.getElementById('notification-badge');
+                    if (badge) {
+                        if (data.unread_count > 0) {
+                            badge.textContent = data.unread_count;
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    }
+                    window.location.href = href;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    window.location.href = href;
+                });
+            }
+        });
+
+        // --- Chat: AJAX submit, loaders, prevent double-send ---
+        var chatContainer = document.getElementById('chatContainer');
+        var form = document.getElementById('chatForm');
+        var input = document.getElementById('chatInput');
+        var submitBtn = document.getElementById('chatSubmit');
+        var sendIcon = document.getElementById('sendIcon');
+        var sendSpinner = document.getElementById('sendSpinner');
+        if (chatContainer && form && input && submitBtn) {
+            var userAvatar = chatContainer.dataset.userAvatar || chatContainer.dataset.userAvatarFallback || '';
+            var botAvatar = chatContainer.dataset.botAvatar || '';
+            function scrollToBottom() { chatContainer.scrollTop = chatContainer.scrollHeight; }
+            scrollToBottom();
+            var isLoading = false;
+            function appendUserBubble(text) {
+                var wrap = document.createElement('div');
+                wrap.className = 'user-message';
+                var img = document.createElement('img');
+                img.src = userAvatar;
+                img.alt = 'User';
+                img.className = 'user-avatar';
+                var msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = text;
+                wrap.append(img, msg);
+                chatContainer.appendChild(wrap);
+            }
+            function appendBotBubble(text) {
+                var wrap = document.createElement('div');
+                wrap.className = 'chatbot-message';
+                var msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = text;
+                var img = document.createElement('img');
+                img.src = botAvatar;
+                img.alt = 'Bot';
+                img.className = 'bot-avatar';
+                wrap.append(msg, img);
+                chatContainer.appendChild(wrap);
+            }
+            function appendErrorBubble(errText) {
+                var wrap = document.createElement('div');
+                wrap.className = 'chatbot-message chat-error-msg';
+                var msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = errText;
+                var img = document.createElement('img');
+                img.src = botAvatar;
+                img.alt = 'Bot';
+                img.className = 'bot-avatar';
+                wrap.append(msg, img);
+                chatContainer.appendChild(wrap);
+            }
+            function appendTypingBubble() {
+                var wrap = document.createElement('div');
+                wrap.className = 'chatbot-message';
+                wrap.id = 'typingIndicator';
+                var inner = document.createElement('div');
+                inner.className = 'message typing-indicator';
+                inner.innerHTML = '<span></span><span></span><span></span>';
+                var img = document.createElement('img');
+                img.src = botAvatar;
+                img.alt = 'Bot';
+                img.className = 'bot-avatar';
+                wrap.append(inner, img);
+                chatContainer.appendChild(wrap);
+            }
+            function removeTypingBubble() {
+                var el = document.getElementById('typingIndicator');
+                if (el) el.remove();
+            }
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (isLoading) return;
+                var text = input.value.trim();
+                if (!text) return;
+                isLoading = true;
+                submitBtn.disabled = true;
+                if (sendIcon) sendIcon.classList.add('d-none');
+                if (sendSpinner) sendSpinner.classList.remove('d-none');
+                appendUserBubble(text);
+                input.value = '';
+                scrollToBottom();
+                appendTypingBubble();
+                scrollToBottom();
+                var csrf = document.querySelector('[name=csrfmiddlewaretoken]');
+                var csrfVal = csrf ? csrf.value : '';
+                var url = form.getAttribute('action') || '';
+                try {
+                    var res = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': csrfVal
+                        },
+                        body: new URLSearchParams({ query: text, csrfmiddlewaretoken: csrfVal })
+                    });
+                    var data = await res.json();
+                    removeTypingBubble();
+                    if (!res.ok) {
+                        appendErrorBubble(data.error || 'Something went wrong. Please try again.');
+                    } else {
+                        appendBotBubble(data.answer);
+                    }
+                } catch (err) {
+                    removeTypingBubble();
+                    appendErrorBubble('Network error. Please try again.');
+                } finally {
+                    isLoading = false;
+                    submitBtn.disabled = false;
+                    if (sendIcon) sendIcon.classList.remove('d-none');
+                    if (sendSpinner) sendSpinner.classList.add('d-none');
+                    scrollToBottom();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

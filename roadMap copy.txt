@@ -1,0 +1,43 @@
+degree_audit = {
+    "General_Requirements": {
+        "CGPA": "2.0+",
+        "Total_Earned_Credits": 132,
+        "Remaining_Credits_Needed": None,
+        "300_400_Level_Courses_Required": 12,
+        "Remaining_Courses_Needed": None
+    },
+    "General_Education": {
+        "Foundation_Courses": ["UNIV 100", "URDU 101", "WRCM 101", "WRCM 102"],
+        "Religion_Requirement": ["ISLM 101", "CRST 152"],
+        "Humanities_Courses": ["PHIL", "MCOM", "URDU", "ENGL", "ISLM", "CRST", "HIST", "ARTS", "MUSC", "Foreign Language Course"],
+        "Pakistan_Studies": ["PKST 101"],
+        "Social_Sciences_Courses": ["SOCL", "PSYC", "GEOG", "PLSC", "ECON", "EDUC", "BUSN"],
+        "Science_Lab_Course": {"Allowed": True, "Restrictions": "NOT Physics"},
+        "Math_Science_Coverage": "Covered by major courses"
+    },
+    "Major_Requirements": {
+        "Core_Courses": [
+            "COMP 102", "COMP 111", "COMP 113", "COMP 200",
+            "CSCS 105", "CSCS 201", "COMP 206", "COMP 213",
+            "COMP 220", "COMP 300", "CSCS 202", "CSCS 203",
+            "CSCS 320", "COMP 301"
+        ],
+        "Supporting_Courses": ["MATH 111", "STAT 115"],
+        "Major_Electives": [
+            "COMP 302", "COMP 303", "COMP 311", "COMP 360",
+            "COMP 401", "COMP 410", "COMP 421", "COMP 451",
+            "COMP 497A", "COMP 497B"
+        ],
+        "Math_Deficiency_Requirement": {
+            "Required_For": "Students without Mathematics background in Intermediate/A-Level",
+            "Courses": ["MATH 101", "MATH 102"]
+        },
+        "Major_CGPA_Calculation": {
+            "Step_1": "Add grade points awarded for all CSCS or COMP courses taken (DO NOT include CSCS 100)",
+            "Step_2": "Write the total grade points",
+            "Step_3": "Add the number of credits attempted (first column, NOT earned credits) for all COMP or CSCS courses taken (DO NOT include CSCS 100)",
+            "Step_4": "Write the total number of attempted credits",
+            "Step_5": "Divide total grade points by total attempted credits to get Major CGPA"
+        }
+    }
+}

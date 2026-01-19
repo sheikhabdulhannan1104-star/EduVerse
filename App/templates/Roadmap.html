@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadMap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+    <div class="container-fluid">
+        <div class="row" style="background-color: rgb(20, 11, 73);">
+            <div class="col-2">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <span><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></span>
+                </a>
+            </div>
+            <div class="col-10">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <h2 class="text-center text-white py-3" id="p-h5">RoadMap</h2>
+                </a>  
+            </div>    
+        </div>
+
+        <!-- User Input (optional) -->
+        <div class="row px-3 pt-2">
+            <div class="col-12">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <img src="{% static 'Images/icon.jpg' %}" class="img-fluid rounded-circle mx-3" width="50px" height="50" alt="">
+                    </div>
+                    <div class="flex-grow-1">
+                        <input type="text" class="form-control rounded-pill p-3 fs-6" placeholder="Hey Emaan 😊 ">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional Second Input -->
+        <div class="row px-3 pt-2">
+            <div class="col-12">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <img src="{% static 'Images/icon.jpg' %}" class="img-fluid rounded-circle mx-3" width="50px" height="50" alt="">
+                    </div>
+                    <div class="flex-grow-1">
+                        <input type="text" class="form-control rounded-pill p-3 fs-6" placeholder="Let's Plan Your Next Semester">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamically Rendered Roadmap Tables - Scrollable (vertical and horizontal) -->
+        <div class="row" style="max-height: calc(100vh - 280px); overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <div class="col-12 px-3" style="min-width: min-content;">
+                {% if roadmap_html %}
+                    {{ roadmap_html|safe }}
+                {% else %}
+                    <div class="alert alert-info">
+                        <p>No roadmap content available. Please try again later.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Button (optional) -->
+        <div class="row px-3 pb-2">
+            <div class="col-12 text-center">
+                <a href="{% url 'home' %}" class="btn" style="background-color: rgb(20, 11, 73); color: white;">Add More Course</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

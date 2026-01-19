@@ -1,0 +1,191 @@
+
+        /* Dark/Light Theme Styles */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --card-bg: #ffffff;
+            --header-bg: rgb(20, 11, 73);
+            --nav-bg: rgb(20, 11, 73);
+            --section-bg: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #f5f5f5;
+            --card-bg: #1e1e1e;
+            --header-bg: #121212;
+            --nav-bg: #0a041f;
+            --section-bg: #1a1a1a;
+            --border-color: #2d2d2d;
+        }
+
+        /* Global body and html styles */
+        html {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        /* Allow scrolling only in specific containers */
+        .scrollable-content {
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        table {
+            width: 100%;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        th {
+            min-width: 100px;
+        }
+        table th, table td {
+            white-space: nowrap;
+            vertical-align: middle !important;
+            text-align: center;
+        }
+        #timetable td:last-child {
+            width: 200px;
+        }
+        .nav-link.active {
+            background-color: transparent;
+            animation: bounce 0.5s ease-out;
+        }
+        .nav-link.active i {
+            color: #1a6bc7;
+            font-size: 20px;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-5px); }
+            40% { transform: translateY(0); }
+            60% { transform: translateY(-5px); }
+            80% { transform: translateY(0); }
+            100% { transform: translateY(+5); }
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+        input:focus + .slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .slider.round {
+            border-radius: 34px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        .custom-badge {
+            font-size: 0.8rem;
+            width: 20px;
+            height: 20px;
+            padding: 0.3rem;
+            text-align: center;
+        }
+
+        /* Dark mode specific overrides */
+        .dark-mode .container-fluid[style*="background-color: rgb(20, 11, 73)"] {
+            background-color: var(--header-bg) !important;
+        }
+        .dark-mode .navbar-light {
+            background-color: var(--nav-bg) !important;
+        }
+        .dark-mode .card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .dark-mode .table {
+            color: var(--text-color);
+            background-color: var(--card-bg);
+        }
+        .dark-mode .table-light {
+            background-color: var(--section-bg);
+        }
+        .dark-mode .text-muted {
+            color: #a0a0a0 !important;
+        }
+        
+        .dark-mode .dropdown-menu {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .dark-mode .dropdown-item {
+            color: var(--text-color);
+        }
+        .dark-mode .dropdown-item:hover {
+            background-color: var(--section-bg);
+        }
+
+        @media screen and (max-width: 576px) {
+            #p-h2 {
+                margin-right: 30px;
+            }
+            #p-h1 {
+                margin-right: 100px;
+            }
+            #two {
+                height: 750px;
+                overflow-x: hidden;
+                overflow-y: hidden;
+            }
+        }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="vh-100" style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+     <div class="container-fluid" >
+         <div class="row" style="background-color: rgb(20, 11, 73);">
+                    <div class="col-2">
+                        <a href="{% url 'home' %}" class="text-decoration-none"><span><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white "></i></span></a>
+                    </div>
+                    <div class="col-10">
+                      <a href="{% url 'home' %}" class="text-decoration-none"><h2 class="text-center text-white py-3" id="p-h5">Degree Audit</h2></a>  
+                    </div>    
+                </div>
+                <div class="container mt-5" >
+                    <div class="row" >
+                        <ul>General Requirement For Degree Audit</ul>
+                        <li class="text-dark">CGPA 2.0+</li>
+                        <li class="text-dark">132 Earned Credits</li>
+                        <li class="text-dark">300/400 Level Courses Need</li>
+                        <li class="text-dark">CGPA 2.0+</li>
+                    </div>
+                  <p class="mt-2"> Here is Below Link of Catalogs</p> 
+                </div>
+                <div class="container mt-3">
+                    <div class="accordion" id="csAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingCS">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCS" aria-expanded="true" aria-controls="collapseCS">
+                                    Computer Science Department
+                                </button>
+                            </h2>
+                            <div id="collapseCS" class="accordion-collapse collapse  " aria-labelledby="headingCS" data-bs-parent="#csAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li><a href="{% url  'Audit1' %}" class="text-decoration-none">Computer Science - 2024/2025 Catalog</a></li>
+<li><a href="{% url  'Audit1' %}" class="text-decoration-none">Computer Science - 2023/2024 Catalog</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              
+
+           
+             
+
+        
+       
+     </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

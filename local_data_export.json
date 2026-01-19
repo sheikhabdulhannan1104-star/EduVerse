@@ -1,0 +1,1002 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@gmail.com",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-03-20T17:34:39.590396+00:00",
+      "password": "pbkdf2_sha256$870000$bZ8RMrAkff9aha2KqlI2Xs$nmf5IdmAEVZQzRjL1Z7WaWsoDbAOHUcbGavVuetUsfo="
+    },
+    {
+      "username": "mobeen1",
+      "email": "Mobeen@gmail.com",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-03-23T16:46:59.271138+00:00",
+      "password": "pbkdf2_sha256$870000$gC8KqH35xvPqR9SVno0sgF$RWdLVRdPNUxEMTSndiVP/aTFdQuWTCHXSRUS3tWmaLI="
+    },
+    {
+      "username": "raufbutt",
+      "email": "raufbutt@fccu.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-03-30T17:49:08.624083+00:00",
+      "password": "pbkdf2_sha256$1000000$9xZULq7tOAalbhtJ3j8rg1$99YRaebV8UoE1SJPBYKSNNAuHLlRAr20+dRU/D7k6E4="
+    },
+    {
+      "username": "hamza",
+      "email": "hamza@fccu.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-04-02T09:36:13.716846+00:00",
+      "password": "pbkdf2_sha256$600000$3s32kExpjJsznX8RTE3cmw$dMbSulkz5D71OQ3EYtzbI1DG1XfDV2kw6rgQDgvoTdA="
+    },
+    {
+      "username": "samad",
+      "email": "hamza@formanite.fccollege.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-04-22T04:30:08.880647+00:00",
+      "password": "pbkdf2_sha256$870000$UMdel7k1lWHMVKl6CMvolH$oHwPJKhnZusacr/0lOMgQTYPqugfKE/SMrQWUHDxlSs="
+    },
+    {
+      "username": "mobeen",
+      "email": "mobeen@formanite.fccu.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-05-06T06:11:18.501657+00:00",
+      "password": "pbkdf2_sha256$870000$dxiAsbae49DdED5oDiei02$9mSwI9G33ICgJNZKQt+5/yI/AouFw2utRaR0MGq/HTw="
+    },
+    {
+      "username": "guest",
+      "email": "",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-05-10T07:36:32.218174+00:00",
+      "password": "pbkdf2_sha256$870000$0zurdQWIQ5jicA8OVVlz70$J+TbhiA45ULrC7apKx1/3eEWALLHW2+xlTohXg/DEH8="
+    },
+    {
+      "username": "test",
+      "email": "test@formanite.fccollege.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-16T12:30:45.138389+00:00",
+      "password": "pbkdf2_sha256$870000$xOisfZ4fwE1S13st1jrisg$LjvOm9srWfUoZnNJxAYJSQC6hoLnbMLXxAHHs/M9ozM="
+    },
+    {
+      "username": "new",
+      "email": "new@formanite.fccollege.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-16T12:43:44.583839+00:00",
+      "password": "pbkdf2_sha256$870000$mNKPXcy9izi1Avmk40J4pC$trcWSo8Fqn2JrA/hETURJ7DBtWMx4mzHgJ+/CJWAHVs="
+    },
+    {
+      "username": "newuser",
+      "email": "newuser@formanite.fccollege.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-16T17:16:18.566961+00:00",
+      "password": "pbkdf2_sha256$870000$dQRVYJ4fj8Lr7AyKYNQQOG$wKHCCF0iJozwUJ5kq+kFz266OxyQGL7S5cCewDuOnrE="
+    },
+    {
+      "username": "new1",
+      "email": "new1.lhr@rootsivy.edu.pk",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-19T06:53:16.051280+00:00",
+      "password": "pbkdf2_sha256$870000$hGhNlzTu9BFzZhG9mMg9go$DUDJWE4L/pd7duD/8TKFctUWI2IQLo4d5vqEsxozUzQ="
+    }
+  ],
+  "user_profiles": [
+    {
+      "user_username": "raufbutt",
+      "department": "computer Science",
+      "semester_number": null,
+      "profile_image": "profile_images/maxima_SVh5ula.png",
+      "user_type": "teacher"
+    },
+    {
+      "user_username": "hamza",
+      "department": "Department of computer Science",
+      "semester_number": null,
+      "profile_image": "profile_images/download.png",
+      "user_type": "student"
+    },
+    {
+      "user_username": "samad",
+      "department": "Computer Science",
+      "semester_number": 2,
+      "profile_image": null,
+      "user_type": "student"
+    },
+    {
+      "user_username": "mobeen",
+      "department": "Computer Science",
+      "semester_number": 1,
+      "profile_image": "profile_images/IMG-20250218-WA0005_Ewb05BT.jpg",
+      "user_type": "student"
+    },
+    {
+      "user_username": "admin",
+      "department": "CS",
+      "semester_number": 1,
+      "profile_image": "profile_images/babar.jpeg",
+      "user_type": "student"
+    },
+    {
+      "user_username": "test",
+      "department": "Computer Science",
+      "semester_number": null,
+      "profile_image": "profile_images/pbl6arnmlvcg1.png",
+      "user_type": "student"
+    },
+    {
+      "user_username": "new",
+      "department": "Computer Science",
+      "semester_number": null,
+      "profile_image": null,
+      "user_type": "teacher"
+    },
+    {
+      "user_username": "guest",
+      "department": "Guest",
+      "semester_number": null,
+      "profile_image": "profile_images/default.jpg",
+      "user_type": "student"
+    },
+    {
+      "user_username": "newuser",
+      "department": "Computer Science",
+      "semester_number": null,
+      "profile_image": "profile_images/default.jpg",
+      "user_type": "teacher"
+    },
+    {
+      "user_username": "new1",
+      "department": "Computer Science",
+      "semester_number": null,
+      "profile_image": "profile_images/pbl6arnmlvcg1_UhLchrC.png",
+      "user_type": "student"
+    }
+  ],
+  "teachers": [
+    {
+      "user_username": "raufbutt",
+      "name": "M Rauf Butt",
+      "title": "Assistant Professor",
+      "office_room": "s-214",
+      "email": "raufbutt@rootsivy.edu.pk",
+      "available_time": "9:00 Am",
+      "photo": "teachers/rauf.jpg",
+      "brief_profile": "Rauf is a UET graduate having 30 years of industrial and academic experience. While working in the industry he remained in touch with academia to deliver an ideal mix of text and real time industrial control systems. He worked in Star Solutionz and Gates Technologies on various industrial projects. He has taught different IT/EE courses. Rauf joined University of South Asia as permanent faculty in 2003. At University of South Asia he had the chair of Head of Department Electrical Engineering. He had worked as Academic Head at NCUK Lahore where he coordinated the working of the departments of Electrical Engineering and Computer Science. At present he is working as Assistant Professor in the Department of Computer Science at FC College (A Chartered University) Lahore.",
+      "education1": "MS Computer Engineering LUMS",
+      "education2": "MS Mechatronics Engineering UET Lahore",
+      "education3": "BS Mechanical Engineering UET Lahore",
+      "research_area": "System Programming, Embedded Systems and Internet of Things.",
+      "slug": "M_Rauf_Butt"
+    },
+    {
+      "user_username": null,
+      "name": "Dr Mubasher Mushtaq",
+      "title": "Chairperson",
+      "office_room": "S-201",
+      "email": "mubasharmushtaq@rootsivy.edu.pk",
+      "available_time": "10:00",
+      "photo": "teachers/mubasher.jpg",
+      "brief_profile": "Dr. Mubashar Mushtaq currently serves as an Associate Professor and holds the position of Chairperson in the Department of Computer Science at Forman Christian College, a Chartered University located in Lahore. With around 20 years of experience in teaching, research, and management at esteemed institutions, he is a seasoned professional.\r\n\r\nHis primary research focus revolves around Multimedia Networks and the intricate dynamics of Content Delivery within next-generation networks. Apart from his academic endeavors, he possesses a deep-seated passion for exploring new challenges and opportunities within the ever-evolving field of computing.",
+      "education1": "PhD Computer Science, University of Bordeaux 1, France",
+      "education2": "MS Computer Science, University of Bordeaux 1, France",
+      "education3": "MSc Computer Science, Quaid-i-Azam University, Islamabad, Pakistan",
+      "research_area": "Artificial intelligence",
+      "slug": "dr_Musbashar"
+    },
+    {
+      "user_username": null,
+      "name": "Dr. Aasia Khanum",
+      "title": "Professor",
+      "office_room": "S-203",
+      "email": "hamzayaseen115@gmail.com",
+      "available_time": "10:00",
+      "photo": "teachers/aasia.jpg",
+      "brief_profile": "Dr. Aasia Khanum is a Professor of Computer Science at Forman Christian College (A Chartered University). She has extensive experience of over 20 years of teaching, research, and management at various institutions. Her areas of interest include Artificial Intelligence and Software Engineering and their application to pressing needs of society. Her work has been published in prestigious international journals and conference proceedings. She is an active member of several professional organizations.",
+      "education1": "PhD in Software Engineering, National University of Sciences and Technology (NUST), Islamabad",
+      "education2": "MS in Software Engineering, National University of Sciences and Technology (NUST), Islamabad",
+      "education3": "MSc in Computer Science, Quaid e Azam University, Islamabad",
+      "research_area": "AI",
+      "slug": "DR_AASIA"
+    },
+    {
+      "user_username": null,
+      "name": "hamza",
+      "title": "as",
+      "office_room": "203",
+      "email": "talha@gmail.com",
+      "available_time": "9:00 Am",
+      "photo": "teachers/th1.jpeg",
+      "brief_profile": "lksdf",
+      "education1": "kamdfdlkas",
+      "education2": "skdlfsdl;akf;sdlakf",
+      "education3": "ksfdalskfasklf",
+      "research_area": "kdfasldfjaslkfjas",
+      "slug": "hamza_one"
+    }
+  ],
+  "consultations": [
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "M Rauf Butt",
+      "day": "Wednesday",
+      "time": "10:00:00",
+      "created_at": "2025-03-28T06:51:31.018828+00:00",
+      "status": "Accepted"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "Dr Mubasher Mushtaq",
+      "day": "Thursday",
+      "time": "15:59:00",
+      "created_at": "2025-03-28T07:27:48.097059+00:00",
+      "status": "Pending"
+    },
+    {
+      "student_username": "hamza",
+      "teacher_name": "M Rauf Butt",
+      "day": "Friday",
+      "time": "14:00:00",
+      "created_at": "2025-04-02T09:37:16.169202+00:00",
+      "status": "Rejected"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "M Rauf Butt",
+      "day": "Thursday",
+      "time": "08:00:00",
+      "created_at": "2025-04-02T14:48:05.891236+00:00",
+      "status": "Rejected"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "Dr. Aasia Khanum",
+      "day": "Friday",
+      "time": "16:00:00",
+      "created_at": "2025-04-15T07:37:40.546066+00:00",
+      "status": "Pending"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "M Rauf Butt",
+      "day": "Tuesday",
+      "time": "14:00:00",
+      "created_at": "2025-04-15T08:45:55.592813+00:00",
+      "status": "Accepted"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "M Rauf Butt",
+      "day": "Tuesday",
+      "time": "17:00:00",
+      "created_at": "2025-04-15T10:24:26.101033+00:00",
+      "status": "Pending"
+    },
+    {
+      "student_username": "mobeen1",
+      "teacher_name": "M Rauf Butt",
+      "day": "Thursday",
+      "time": "18:00:00",
+      "created_at": "2025-04-15T10:58:44.712802+00:00",
+      "status": "Pending"
+    },
+    {
+      "student_username": "samad",
+      "teacher_name": "M Rauf Butt",
+      "day": "Tuesday",
+      "time": "11:00:00",
+      "created_at": "2025-04-22T05:50:25.835857+00:00",
+      "status": "Accepted"
+    },
+    {
+      "student_username": "hamza",
+      "teacher_name": "M Rauf Butt",
+      "day": "Monday",
+      "time": "15:02:00",
+      "created_at": "2025-06-02T10:02:35.671093+00:00",
+      "status": "Accepted"
+    },
+    {
+      "student_username": "test",
+      "teacher_name": "M Rauf Butt",
+      "day": "Monday",
+      "time": "18:59:00",
+      "created_at": "2026-01-16T12:59:37.321492+00:00",
+      "status": "Pending"
+    },
+    {
+      "student_username": "newuser",
+      "teacher_name": "M Rauf Butt",
+      "day": "Tuesday",
+      "time": "13:27:00",
+      "created_at": "2026-01-16T17:27:22.454181+00:00",
+      "status": "Pending"
+    }
+  ],
+  "events": [
+    {
+      "event_name": "Music Night by MNS1",
+      "event_date": "2025-03-20",
+      "event_time": "07:48:00",
+      "event_venue": "FC LAHORE1",
+      "event_image": "broken2.jpeg"
+    },
+    {
+      "event_name": "Music day34",
+      "event_date": "2025-03-21",
+      "event_time": "21:12:00",
+      "event_venue": "peshawar",
+      "event_image": "trash.jpeg"
+    }
+  ],
+  "audit_subjects": [
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 102",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.606722+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.635653+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 113",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.676081+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 200",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.711296+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 206",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.726928+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 213",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.749331+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 220",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.788219+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 300",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.805669+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 301",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.817436+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 302",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.846684+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 303",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.856999+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 311",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.889557+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 360",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.907684+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 401",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.929086+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 410",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.950013+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 421",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.970475+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 451",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:00.988477+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 497A",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.006336+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "Comp 497B",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.022427+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 1",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.043354+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 2",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.060644+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 3",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.080468+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 4",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.098470+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "MATH 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.116590+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "STAT 115",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.134493+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 105",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.148495+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 201",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.172639+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 202",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.195617+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 203",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.208183+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "CSCS 320",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.235696+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "ISL 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.253696+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "ENG 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.272697+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "ENG 112",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.289699+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "PHIL 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.307280+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "PSY 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.316320+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "SOC 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.347636+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "ECON 111",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.366120+00:00"
+    },
+    {
+      "user_username": "mobeen",
+      "subject_name": "ENG 210",
+      "approved": true,
+      "selected_at": "2025-05-25T10:12:01.393417+00:00"
+    },
+    {
+      "user_username": "guest",
+      "subject_name": "new",
+      "approved": true,
+      "selected_at": "2026-01-16T13:01:24.434438+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 102",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.163467+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 111",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.168097+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 113",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.172001+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 200",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.176323+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 206",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.178253+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 213",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.180912+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 220",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.182881+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 300",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.188084+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 301",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.196749+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 302",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.204786+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 303",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.207657+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 311",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.213162+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 360",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.217930+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 401",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.220660+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 410",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.222837+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 421",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.224687+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 451",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.226601+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 497A",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.228458+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "Comp 497B",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.229722+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 1",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.231855+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 2",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.233858+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 3",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.235885+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 4",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.238089+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "MATH 111",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.239975+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "STAT 115",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.241800+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 105",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.244037+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 201",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.245814+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 202",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.247782+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 203",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.251671+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CSCS 320",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.253871+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "UNIV 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.256034+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "URDU 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.257479+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "WRCM 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.258864+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "WRCM 102",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.260504+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "ISL 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.262434+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CRST 152",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.264377+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "PKST 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.265848+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "CRST 152",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.267798+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "PHIL 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.269685+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "MCOM 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.271530+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "ENGL 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.273821+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "HISM 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.276082+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "MUSC 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.278237+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "PKST 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.284091+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "FOREIGN LANGUAGE 101",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.286597+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "SOCL 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.288730+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "PSYC 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.291770+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "GEOG 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.296046+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "PLSC 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.302089+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "ECON 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.308501+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "EDUC 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.310219+00:00"
+    },
+    {
+      "user_username": "newuser",
+      "subject_name": "BUSN 100",
+      "approved": false,
+      "selected_at": "2026-01-16T17:23:17.312999+00:00"
+    }
+  ],
+  "semesters": [
+    {
+      "number": 1
+    },
+    {
+      "number": 2
+    },
+    {
+      "number": 3
+    },
+    {
+      "number": 4
+    },
+    {
+      "number": 5
+    },
+    {
+      "number": 6
+    },
+    {
+      "number": 7
+    },
+    {
+      "number": 8
+    }
+  ],
+  "subjects": [
+    {
+      "semester_number": 1,
+      "name": "Comp",
+      "code": "103",
+      "time_slot": "4:00 PM to 5:00 PM",
+      "teacher_name": "Munir",
+      "room_number": "901 room"
+    },
+    {
+      "semester_number": 1,
+      "name": "Urdu",
+      "code": "108",
+      "time_slot": "5:00 PM to 6:00 PM",
+      "teacher_name": "Ali",
+      "room_number": "121 uc"
+    },
+    {
+      "semester_number": 2,
+      "name": "Operating System",
+      "code": "203",
+      "time_slot": "9:00 AM TO 10:00 AM",
+      "teacher_name": "Ahmad",
+      "room_number": "121 room"
+    },
+    {
+      "semester_number": 2,
+      "name": "English",
+      "code": "205",
+      "time_slot": "11:00 AM TO 12:00 PM",
+      "teacher_name": "RAUF",
+      "room_number": "101"
+    },
+    {
+      "semester_number": 1,
+      "name": "OOP",
+      "code": "301",
+      "time_slot": "7:00 PM TO 8:00 PM",
+      "teacher_name": "Rashid",
+      "room_number": "5 room "
+    },
+    {
+      "semester_number": 2,
+      "name": "new",
+      "code": "112121",
+      "time_slot": "3:00 to 4:00PM",
+      "teacher_name": "dummy",
+      "room_number": "1212"
+    }
+  ],
+  "student_schedules": [
+    {
+      "student_username": "hamza",
+      "semester_number": 1,
+      "subject_codes": [
+        "301"
+      ]
+    },
+    {
+      "student_username": "newuser",
+      "semester_number": 2,
+      "subject_codes": [
+        "112121"
+      ]
+    }
+  ]
+}

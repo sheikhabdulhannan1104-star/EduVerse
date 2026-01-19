@@ -1,0 +1,1 @@
+web: python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py import_local_data && gunicorn Avatar.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --log-level info --access-logfile - --error-logfile /dev/stdout --timeout 30

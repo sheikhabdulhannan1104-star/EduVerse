@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" >
+            <div class="container-fluid"  style="background-color: var(--header-bg)">
+             
+                <div class="row px-0">
+                    <div class="col-12 w-100">
+                        <div class="d-flex align-items-center w-100">
+                            {% if request.user.userprofile.profile_image and request.user.userprofile.profile_image.name != '' %}
+                            <img src="{{ request.user.userprofile.profile_image.url }}" alt="Profile Image" width="80" height="80" style="border-radius: 50%;">
+                        {% else %}
+                            <i class="fas fa-user-circle fa-3x text-secondary " style="width: 80px; height: 80px; border-radius: 50%; position: relative; top:18px; left:10px; "></i>
+                        {% endif %}
+                            <div class="px-2 flex-grow-1" style="margin-top: 20px;">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="text-white">{{ request.user.username }}</h5>
+                                    <div class="dropdown">
+                                        <!-- Bell Icon -->
+                                        <a href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fa-solid fa-bell text-white position-relative" style="font-size: 35px;" id="notification-icon">
+                                                {% if unread_count > 0 %}
+                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger custom-badge" id="notification-badge">
+                                                        {{ unread_count }}
+                                                    </span>
+                                                {% endif %}
+                                            </i>
+                                        </a>
+                    
+                                        <!-- Dropdown Menu -->
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 p-2" aria-labelledby="dropdownMenuLink" style="min-width: 250px;">
+                                            {% for notification in notifications|slice:":3" %}
+                                                <li>
+                                                    <a class="dropdown-item d-flex align-items-center notification-item"  onclick="markAsRead({{ notification.id }})">
+                                                        <p class="mb-0" style="word-wrap: break-word; white-space: normal;">
+                                                            {{ notification.message }}
+                                                        </p>
+                                                    </a>
+                                                </li>
+                                                <hr class="my-2">
+                                            {% empty %}
+                                                <li class="text-center text-muted">No new notifications</li>
+                                            {% endfor %}
+                                            <li class="text-center">
+                                                <a href="{% url 'teachernotification' %}" class="text-decoration-none fw-bold text-primary">See More</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="text-white">{{ request.user.userprofile.department }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                </div>
+                
+             
+            </div>
+	          
+	            <div class="container mt-2">
+	                {% include 'includes/messages.html' %}
+	            </div>
+	            <div class="container mt-4" style="max-height: calc(100vh - 150px); overflow-y: auto; overflow-x: hidden;">
+	                <h2 class="text-center">Consultation Requests</h2>
+	                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Student</th>
+                                <th>Teacher</th>
+                                <th>Time & Day</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for consultation in consultations %}
+                            <tr>
+                                <td>{{ consultation.student.username }}</td>
+                                <td>{{ consultation.teacher.name }}</td>
+                                <td>{{ consultation.time }} On {{ consultation.day }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if consultation.status == 'Accepted' %} bg-success 
+                                        {% elif consultation.status == 'Rejected' %} bg-danger 
+                                        {% else %} bg-warning text-dark {% endif %}">
+                                        {{ consultation.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <form method="post" style="display:inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="consultation_id" value="{{ consultation.id }}">
+                                        <button type="submit" name="status" value="Accepted" class="btn btn-success btn-sm">Accept</button>
+                                        <button type="submit" name="status" value="Rejected" class="btn btn-danger btn-sm">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">No consultation requests found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            
+            
+            
+        </div>
+    
+   
+  
+        <div class="tab-pane fade" id="profile" role="tabpanel">
+            <div class="container-fluid p-0 m-0">
+                <div class="row"  style="background-color: var(--header-bg)">
+                    <div class="col-1">
+                        {% comment %} <a href=""><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></a> {% endcomment %}
+                    </div>
+                    <div class="col-11">
+                        <h2 class="text-center text-white py-3" id="p-h2">Profile</h2>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-md-12 mt-2">
+                        <div class="text-center position-relative" id="profile-card">
+                            {% if request.user.userprofile.profile_image and request.user.userprofile.profile_image.name != '' %}
+                            <img src="{{ request.user.userprofile.profile_image.url }}" alt="Profile Image" width="80" height="80" style="border-radius: 50%;">
+                        {% else %}
+                            <i class="fas fa-user-circle fa-3x text-secondary " style="width: 80px; height: 80px; border-radius: 50%; position: relative; top:18px; left:10px; "></i>
+                        {% endif %}
+                            <h3 id="profile-name">{{request.user.username}}</h3>
+                            <p id="profile-email">{{request.user.email}}</p>
+                            <p id="profile-department" >{{request.user.userprofile.department}}</p>
+                        
+                            <!-- Edit Icon in top-right corner -->
+                            <span class="position-absolute top-0 end-0 p-2">
+                                <i class="bi bi-pencil-square fs-4 " style="cursor: pointer; color: var(--text-color);" data-bs-toggle="modal" data-bs-target="#editProfileModal"></i>
+                            </span>
+                        </div>
+                        <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                              <div class="modal-content">
+                                <form action="{% url 'update_profile' %}" method="POST" enctype="multipart/form-data">
+                                  {% csrf_token %}
+                                  <div class="modal-header">
+                                    <h5 class="modal-title" id="editProfileModalLabel">Edit Profile</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <input type="text" name="username" placeholder="Enter New Name" class="form-control mb-3" value="{{ request.user.username }}">
+                                    <input type="text" name="email" placeholder="Enter New Email" class="form-control mb-3" value="{{ request.user.email }}">
+                                    <input type="text" name="department" placeholder="Enter New Department" class="form-control mb-3" value="{{ request.user.userprofile.department }}">
+                                    <input type="file" name="profile_image" class="form-control mb-3">
+                                  </div>
+                                  <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                  </div>
+                                </form>
+                              </div>
+                            </div>
+                          </div>
+                </div>
+                <div class="row" >
+                    <div class="col-12">
+                        <h3 class="p-2 px-4">General Setting</h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-1"></div>
+                    <div class="col-11">
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-star-half-stroke fs-7 mx-3"></i><span class="fs-4">Light & Dark Mode</span>
+                            </div>
+                            <div class="px-3">
+                                <label class="switch">
+                                    <input type="checkbox" id="themeSwitch">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <a href="{% url 'history' %}" class='text-decoration-none '><i class="fa-solid fa-clock-rotate-left fs-4 mx-3 text-decoration-none" style="color: var(--text-color);"></i><span class="fs-4" style="color: var(--text-color);">History</span></a>
+                            </div>
+                            <div class="px-3">
+                                <a href="{% url 'history' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <a href="{% url 'teachernotification' %}" class='text-decoration-none ' style="color: var(--text-color);"><i class="fa-solid fa-bell fs-4 mx-3 text-decoration-none" style="color: var(--text-color);"></i><span class="fs-4">Notification</span></a>
+                            </div>
+                            <div class="px-3">
+                                <a href="{% url 'teachernotification' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-key fs-4 mx-3"></i><span class="fs-4">Change Password</span>
+                            </div>
+                            <div class="px-3">
+                                <a href="{% url 'teacherchange' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-right-from-bracket fs-4 mx-3"></i><a href="{% url 'logout' %}" class="text-decoration-none " style="color: var(--text-color);"><span class="fs-4">Logout</span></a>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+           
+            </div>
+        </div>
+    </div>
+</div>
+    
+
+    <nav class="navbar fixed-bottom" style="background-color: var(--header-bg)">
+        <ul class="nav nav-justified w-100" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active text-white" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab">
+                    <i class="bi bi-house-fill"></i><br>Home
+                </button>
+            </li>
+          
+            <li class="nav-item">
+                <button class="nav-link text-white" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab">
+                    <i class="bi bi-person-circle"></i><br>Profile
+                </button>
+            </li>
+        </ul>
+    </nav>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+
+           <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+           <script>
+            function markAsRead(notificationId) {
+                fetch("{% url 'teachernotification' %}?mark_as_read=" + notificationId, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const badge = document.getElementById("notification-badge");
+                    if (badge) {
+                        if (data.unread_count > 0) {
+                            badge.textContent = data.unread_count;
+                        } else {
+                            badge.remove();
+                        }
+                    }
+                    // Optionally, redirect or refresh to see updates
+                    window.location.href = "{% url 'teachernotification' %}";
+                })
+                .catch(error => console.error('Error:', error));
+            }
+        </script>
+        <script>
+        // Theme switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeSwitch = document.getElementById('themeSwitch');
+            const body = document.body;
+            
+            // Check for saved theme preference
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeSwitch.checked = true;
+            }
+            
+            // Theme switch event listener
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Your existing notification script
+            document.addEventListener('click', function (event) {
+                if (event.target.closest('.notification-item')) {
+                    event.preventDefault();
+                    const notificationItem = event.target.closest('.notification-item');
+                    const notificationId = notificationItem.getAttribute('data-id');
+                    const href = notificationItem.getAttribute('href');
+
+                    fetch(`/home/?mark_as_read=${notificationId}`, { 
+                        method: 'GET',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const badge = document.getElementById('notification-badge');
+                        if (badge) {
+                            if (data.unread_count > 0) {
+                                badge.textContent = data.unread_count;
+                            } else {
+                                badge.style.display = 'none';
+                            }
+                        }
+                        window.location.href = href;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        window.location.href = href;
+                    });
+                }
+            });
+        });
+    </script>
+        
+        </body>
+
+</html>

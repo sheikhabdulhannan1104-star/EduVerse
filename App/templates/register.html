@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    {% load pwa %}
+    {% progressive_web_app_meta %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(rgba(207, 203, 203, 0.548), rgba(203, 200, 200, 0.776)), 
+            url("Images/ivy-background.jpg") no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 0;
+            border-radius: 20px;
+            animation: slideIn 1s ease forwards;
+            opacity: 0;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-60px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            width: 200px;
+        }
+
+        .form-control {
+            border-radius: 25px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #sign {
+            border-radius: 25px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #sign:hover {
+            transform: scale(1.05);
+        }
+
+        .login-link {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .login-link a {
+            color: #ffb300;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .signup-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0;">
+    <div class="signup-container">
+        <div class="text-center mb-3">
+            <img src="{% static 'Images/ivy-logo.png' %}" alt="IVY Logo" style="max-width: 200px; width: 100%; height: auto; max-height: 80px; object-fit: contain; margin-top: 10px;">
+        </div>
+        <h1 class="text-dark text-center">Register</h1>
+        <p class="text-center text-muted fw-bold mb-1">Join us and get started!</p>
+        {% include 'includes/messages.html' %}
+        <form id="signupForm" enctype="multipart/form-data" method="POST" novalidate>
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-6 mb-3 text-start">
+                    <label for="username" class="text-dark">Username</label>
+                    <input type="text" name="username" id="username" class="form-control">
+                    <small id="usernameHelp" class="text-danger d-none">Please enter a username.</small>
+                </div>
+                <div class="col-6 mb-3 text-start">
+                    <label for="email" class="text-dark">Roots Ivy Email</label>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="student.lhr@rootsivy.edu.pk or .lhr@rootsivy.edu.pk">
+                    <small id="emailHelp" class="text-danger d-none">Please enter a valid Roots Ivy email (must contain .lhr@rootsivy.edu.pk).</small>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3 text-start">
+                    <label for="department" class="text-dark">Department</label>
+                    <select name="department" id="department" class="form-control">
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Department Computer Science</option>               
+                    </select>
+                    <small id="departmentHelp" class="text-danger d-none">Please select your department.</small>
+                </div>
+                <div class="col-6 mb-3">
+                    <label for="profile_image" class="form-label">Image</label>
+                    <input type="file" class="form-control" name="profile_image" id="profile_image" accept="image/*">
+                    <small id="imageHelp" class="text-danger d-none">Profile image size should be less than 2MB.</small>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3 text-start">
+                    <div class="position-relative">
+                        <input type="password" name="password" placeholder='Password' id="password" class="form-control">
+                        <span class="fas toggle-password fa-eye-slash position-absolute" style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></span>
+                    </div>
+                    <small id="passwordHelp" class="text-danger d-none">Password must be at least 8 characters.</small>
+                </div>
+                <div class="col-6 mb-3 text-start">
+                    <div class="position-relative">
+                        <input type="password" name="confirmpassword" placeholder='Confirm Password' id="confirmpassword" class="form-control">
+                        <span class="fas toggle-password fa-eye-slash position-absolute" style="top: 50%; right: 19px; cursor: pointer; transform: translateY(-50%);"></span>
+                    </div>
+                    <small id="confirmHelp" class="text-danger d-none">Passwords do not match.</small>
+                </div>
+            </div>
+            <div class="col-12 mb-3">
+                <label for="user_type" class="form-label">Select User Type:</label>
+                <select name="user_type" id="user_type" required class="form-select form-control">
+                    <option value="" hidden>Select User</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+                <small id="user_typeHelp" class="text-danger d-none">Please select a valid user type.</small>
+            </div>
+            <div class="mb-2">
+                <button type="submit" class="btn w-100 fw-bold d-flex align-items-center justify-content-center gap-2" style="background-color: rgb(20, 11, 73); color:white;" id="sign">
+                    <i class="bi bi-person-plus-fill fs-4 text-white"></i> Register
+                </button>
+            </div>
+        </form>
+        <p class="login-link mt-3 text-center text-dark">Already have an account?
+            <a href="{% url 'login' %}" class="text-decoration-none fw-bold" style='color: rgb(20, 11, 73);'>Login</a>
+        </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).on('click', '.toggle-password', function() {
+            $(this).toggleClass('fa-eye fa-eye-slash');
+            let input = $(this).siblings('input');
+            input.attr('type', input.attr('type') === 'password' ? 'text' : 'password');
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            let valid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('small').forEach(el => el.classList.add('d-none'));
+
+            // Username
+            const username = document.getElementById('username').value.trim();
+            if (username === "") {
+                document.getElementById('usernameHelp').classList.remove('d-none');
+                valid = false;
+            }
+
+            // Email: .lhr@rootsivy.edu.pk must always be present (e.g. student.lhr@rootsivy.edu.pk or .lhr@rootsivy.edu.pk)
+            const email = document.getElementById('email').value.trim();
+            const emailPattern = /^[a-zA-Z0-9._%+-]*\.lhr@rootsivy\.edu\.pk$/;
+            if (email === "" || !emailPattern.test(email)) {
+                document.getElementById('emailHelp').classList.remove('d-none');
+                valid = false;
+            }
+
+            // Department
+            const department = document.getElementById('department').value.trim();
+            if (department === "") {
+                document.getElementById('departmentHelp').classList.remove('d-none');
+                valid = false;
+            }
+
+            // User type
+            const userTypeElement = document.getElementById('user_type');
+            const userType = userTypeElement.value.trim();
+            if (userType === "") {
+                userTypeElement.classList.add('is-invalid');
+                document.getElementById('user_typeHelp').classList.remove('d-none');
+                valid = false;
+            } else {
+                userTypeElement.classList.remove('is-invalid');
+            }
+
+            // Password
+            const password = document.getElementById('password').value;
+            if (password.length < 8) {
+                document.getElementById('passwordHelp').classList.remove('d-none');
+                valid = false;
+            }
+
+            // Confirm Password
+            const confirmPassword = document.getElementById('confirmpassword').value;
+            if (confirmPassword === "" || password !== confirmPassword) {
+                document.getElementById('confirmHelp').classList.remove('d-none');
+                valid = false;
+            }
+
+            // Image size check
+            const fileInput = document.getElementById('profile_image');
+            if (fileInput.files.length > 0) {
+                const fileSize = fileInput.files[0].size / 1024 / 1024;
+                if (fileSize > 2) {
+                    document.getElementById('imageHelp').classList.remove('d-none');
+                    valid = false;
+                }
+            }
+
+            if (!valid) e.preventDefault();
+        });
+    </script>
+</body>
+</html>

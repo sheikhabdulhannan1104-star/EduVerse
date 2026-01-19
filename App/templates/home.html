@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'avatar/css/base.css' %}" />
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0;">
+   <!-- <div class="loading" id="js-loader">
+		<div class="loader"></div>
+	</div>   -->
+    
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" style="overflow-y: auto; overflow-x: hidden; max-height: calc(100vh - 60px); -webkit-overflow-scrolling: touch;">
+            <div class="container-fluid" style=" background-color: var(--header-bg)">
+             
+                <div class="row px-0">
+                    <div class="col-12 w-100" style="z-index: 100;background-color: rgb(20, 11, 73);">
+                        <div class="d-flex align-items-center w-100">
+                            {% if request.user.userprofile.profile_image and request.user.userprofile.profile_image.name != '' %}
+                            <img src="{{ request.user.userprofile.profile_image.url }}" alt="Profile Image" width="60" height="60" style="border-radius: 50%;">
+                        {% else %}
+                            <i class="fas fa-user-circle fa-3x text-secondary " style="width: 80px; height: 80px; border-radius: 50%; position: relative; top:18px; left:10px; "></i>
+                        {% endif %}
+                        
+                        
+                            <div class="px-2 flex-grow-1 " style="margin-top: 20px;">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="text-white">{{request.user.username}}</h5>
+                                    <div class="dropdown">
+                                        <!-- Bell Icon -->
+                                        <a href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fa-solid fa-bell text-white position-relative" style="font-size: 35px;" id="notification-icon">
+                                                <!-- Notification Badge (Dynamically Updated) -->
+                                                {% if unread_count > 0 %}
+                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger custom-badge" id="notification-badge">
+                                                        {{ unread_count }}
+                                                    </span>
+                                                {% endif %}
+                                            </i>
+                                        </a>
+                                    
+                                        <!-- Dropdown Menu -->
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 p-2" aria-labelledby="dropdownMenuLink" style="min-width: 250px;">
+                                            {% for notification in notifications|slice:":3" %}
+                                                <li>
+                                                    <a class="dropdown-item d-flex align-items-center notification-item" href="{% url 'notification' %}" data-id="{{ notification.id }}">
+                                                        <p class="mb-0" style="word-wrap: break-word; white-space: normal; overflow-wrap: break-word; max-height: none; overflow: visible;">
+                                                            {{ notification.message }}
+                                                        </p>
+                                                    </a>
+                                                    
+                                                </li>
+                                                <hr class="my-2">
+                                            {% empty %}
+                                                <li class="text-center text-muted">No new notifications</li>
+                                            {% endfor %}
+                                            <li class="text-center">
+                                                <a href="{% url 'notification' %}" class="text-decoration-none fw-bold text-primary">See More</a>
+                                            </li>
+                                        </ul>
+                                        
+                                    </div>
+                                    
+                                    
+                                    
+                                   
+                                </div>
+                                <p class="text-white">{{request.user.userprofile.department}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+	            </div>
+	            <div class="container-fluid px-3 pt-2">
+	                {% if request.session.is_guest %}
+	                    <div class="alert alert-warning mb-2">
+	                        Guest mode: some features are hidden. Log in or create an account for full access.
+	                    </div>
+	                {% endif %}
+	                {% include 'includes/messages.html' %}
+	            </div>
+		            <div class="container-fluid p-0 position-relative" id="two" style="height: 100vh; overflow: hidden;">
+	                <!-- Background -->
+	                <div class="position-absolute top-0 start-0 w-100 h-100" 
+	                     style="background: linear-gradient(rgba(188, 185, 185, 0.8), rgba(236, 223, 223, 0.8)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center / cover; z-index: 0;">
+	                </div>
+            
+                <!-- IVY logo -->
+                <img src="{% static 'Images/ivy-logo.png' %}" 
+                class="position-absolute top-5 start-50 translate-middle-x p-2"
+                style="max-width: 180px; width: auto; height: auto; max-height: 10vh; object-fit: contain; z-index: 1; margin-top:20px; background: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);" alt="IVY Logo">
+           
+            
+		                <!-- Avatar -->
+		                <img src="{% static 'Images/remove1.png' %}" id="talkingTom" class="position-absolute top-50 start-50 translate-middle"  
+		                     style="max-width: 300px; height: 400px; z-index: 2;" alt="Avatar">
+						<div id="voiceStatus"
+						     class="position-absolute start-50 translate-middle-x text-center px-3 py-2 rounded"
+						     style="top: 78%; z-index: 6; background: rgba(0,0,0,0.55); color: #fff; font-size: 0.95rem;">
+						    Tap the avatar to enable voice
+						</div>
+		                 <!-- <div class="wrapper" id="avatarModel"> -->
+		                    <!-- The canvas element is used to draw the 3D scene -->
+		                    <!-- <canvas id="c"></canvas> -->
+		                <!-- </div>  -->
+                <!-- Chatbot icon -->
+                <a href="{% url 'chatbot' %}" class="position-absolute d-block" style="width: 100px; max-width: 120px; top: 60%; right: 2%; z-index: 5; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-transform: translateZ(0); transform: translateZ(0);">
+                    <img src="{% static 'Images/icon-bg.png' %}" 
+                         style="width: 100%; height: auto; object-fit: contain; display: block;" 
+                         alt="Chatbot" loading="eager">
+                </a>
+            </div>
+            
+            
+            
+        </div>
+        <div class="tab-pane fade" id="progress" role="tabpanel">
+            <div class="container-fluid p-0 m-0" >
+                <div class="row" style=" background-color: var(--header-bg)">
+                    <div class="col-1">
+                        <a href=""><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></a>
+                    </div>
+                    <div class="col-11">
+                        <h2 class="text-center text-white py-3" id="p-h2">My Progress</h2>
+                    </div>
+                </div>
+                    <div class="row" style="max-height: calc(100vh - 80px); overflow-y: auto; overflow-x: hidden; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+                    <div class="col-12">
+                        {% if not request.session.is_guest %}
+                        <hr>
+                           
+                        <div class="py-3 d-flex align-items-center">
+                              <img src="{% static 'Images/bookingremove.png' %}" class="img-fluid mx-2" style="height:60px;" alt="">
+                            <span class="fs-4"><a href="{% url 'Appoint' %}" class="text-decoration-none " style="color: var(--text-color);"><h3>Appointment Booking</h3></a></span>
+                        </div>
+                         {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                         {% if not request.session.is_guest %}
+                        <hr>
+                        <div class="py-3 d-flex align-items-center">
+                              <img src="{% static 'Images/roadmapremove.png' %}" class="img-fluid mx-2" style="height:60px;" alt="">
+                            <span class="fs-4"><a href="{% url 'Roadmap' %}" class="text-decoration-none " style="color: var(--text-color);" ><h3>Roadmap</h3></a></span>
+                        </div>
+                         {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                        {% if not request.session.is_guest %}
+                        <hr>
+                        <div class="py-3 d-flex align-items-center">
+                              <img src="{% static 'Images/deg.png' %}" class="img-fluid mx-2" style="height:60px;" alt="">
+                            <span class="fs-4"><a href="{% url 'Audit' %}" class="text-decoration-none " style="color: var(--text-color);"><h3>Degree Audit</h3></a></span>
+                        </div>
+                          {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                        {% if not request.session.is_guest %}
+                                 <hr>
+                        <div class="py-3 d-flex align-items-center">
+                              <img src="{% static 'Images/eventremove.png' %}" class="img-fluid mx-2" style="height:60px;" alt="">
+                            <span class="fs-4"><a href="{% url 'Events' %}" class="text-decoration-none " style="color: var(--text-color);"><h3>Events</h3></a> </span>
+                        </div>
+                         {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                        <hr>
+                        <div class="py-3 d-flex align-items-center">
+                              <img src="{% static 'Images/mapremove.png' %}" class="img-fluid mx-2" style="height:60px;" alt="">
+                            <span class="fs-4"><a href="{% url 'map' %}" class="text-decoration-none " style="color: var(--text-color);"><h3>Campus Map</h3></a></span>
+                        </div>
+                        <hr>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <div class="tab-pane fade" id="schedule" role="tabpanel">
+            <div class="container-fluid p-0 m-0">
+              <div class="row" style="background-color: var(--header-bg)">
+    <div class="col-2">
+        <a href=""><i class="fa-solid fa-angle-left fs-2 mt-4 px-2 text-white"></i></a>
+    </div>
+    <div class="col-8">
+        <h2 class="text-center text-white py-3 mt-1">My SCHEDULE</h2>
+    </div>
+    <div class="col-2 text-end ">
+        <button class="btn btn-primary rounded-circle mt-3 " style="width: 45px; height: 45px; z-index: 1000;margin-right: 25px !important;" data-bs-toggle="modal" data-bs-target="#addSubjectModal">
+            <i class="fa-solid fa-plus fs-3"></i>
+        </button>
+    </div>
+</div>
+               
+
+
+                </div>
+              <div class="container py-4 text-center" style="max-height: calc(100vh - 80px); overflow-y: auto; overflow-x: hidden; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+            
+    <!-- Semester Selection Dropdown -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center">
+            <div class="input-group mb-3">
+                <label class="input-group-text" for="semesterSelect">Semester</label>
+                <select class="form-select" id="semesterSelect" name="semester">
+                    <option value="" disabled {% if not selected_semester_id %}selected{% endif %}>Select Semester</option>
+                    {% for semester in semesters %}
+                        <option value="{{ semester.id }}" {% if semester.id == selected_semester_id %}selected{% endif %}>Semester {{ semester.number }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <h3 class="fw-bold text-primary" id="semesterTitle">
+                {% if semester %}Time Table - Semester {{ semester.number }}{% else %}No Semester Selected{% endif %}
+            </h3>
+        </div>
+    </div>
+
+    <!-- Time Table -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-10">
+            <div class="card shadow rounded-4 border-0">
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h5 class="mb-0">All Subjects</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Code</th>
+                                    <th>Teacher</th>
+                                    <th>Room</th>
+                                    <th>Time Slot</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectTableBody">
+                                {% for subject in all_subjects %}
+                                    <tr class="text-center">
+                                        <td>{{ subject.name }}</td>
+                                        <td>{{ subject.code }}</td>
+                                        <td>{{ subject.teacher_name|default:"N/A" }}</td>
+                                        <td>{{ subject.room_number|default:"N/A" }}</td>
+                                        <td>{{ subject.time_slot }}</td>
+                                        <td class="d-flex justify-content-center gap-2">
+                                            <!-- Edit Button -->
+                                            <button class="btn btn-sm btn-outline-primary edit-btn" 
+                                                    data-subject-id="{{ subject.id }}"
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#editSubjectModal">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <!-- Delete Button -->
+                                            <form method="POST" action="" class="d-inline">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-outline-danger delete-btn" 
+                                                        onclick="return confirm('Are you sure you want to delete this subject?')">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">No subjects available.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ongoing Lecture -->
+    <div class="row justify-content-center mb-3">
+        <div class="col-md-8">
+            <div class="alert alert-info shadow-sm text-center">
+                <h5 class="fw-bold">Ongoing Lecture</h5>
+                <div id="ongoingLecture">
+                    {% for subject in ongoing_subjects %}
+                        <p class="mb-0">{{ subject.name }} <small class="text-muted">({{ subject.time_slot }}) - {{ subject.teacher_name|default:"N/A" }} in {{ subject.room_number|default:"N/A" }}</small></p>
+                    {% empty %}
+                        <p class="mb-0 text-muted">No ongoing lectures.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Lecture -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="alert alert-warning shadow-sm text-center">
+                <h5 class="fw-bold">Upcoming Lecture</h5>
+                <div id="upcomingLecture">
+                    {% for subject in upcoming_subjects %}
+                        <p class="mb-0">{{ subject.name }} <small class="text-muted">({{ subject.time_slot }}) - {{ subject.teacher_name|default:"N/A" }} in {{ subject.room_number|default:"N/A" }}</small></p>
+                    {% empty %}
+                        <p class="mb-0 text-muted">No upcoming lectures.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    {% comment %} <button class="btn btn-primary rounded-circle position-fixed bottom-0 end-0 m-3" style="width: 60px; height: 60px; z-index: 1000;" data-bs-toggle="modal" data-bs-target="#addSubjectModal">
+        <i class="fa-solid fa-plus fs-3"></i>
+    </button> {% endcomment %}
+
+    <!-- Add Subject/Semester Modal -->
+    <div class="modal fade" id="addSubjectModal" tabindex="-1" aria-labelledby="addSubjectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="POST" action="{% url 'add_subject' %}">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addSubjectModalLabel">Add New Subject</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="semesterSelectModal" class="form-label">Semester</label>
+                            <select class="form-select" id="semesterSelectModal" name="semester">
+                                <option value="" disabled selected>Select Semester</option>
+                                {% for semester in semesters %}
+                                    <option value="{{ semester.id }}">Semester {{ semester.number }}</option>
+                                {% endfor %}
+                                <option value="new">Add New Semester</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="newSemesterField" style="display: none;">
+                            <label for="newSemesterNumber" class="form-label">New Semester Number</label>
+                            <input type="number" class="form-control" id="newSemesterNumber" name="new_semester_number" min="1" max="8" placeholder="e.g., 1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subjectName" class="form-label">Subject Name</label>
+                            <input type="text" class="form-control" id="subjectName" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subjectCode" class="form-label">Course Code</label>
+                            <input type="text" class="form-control" id="subjectCode" name="code" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="teacherName" class="form-label">Teacher Name</label>
+                            <input type="text" class="form-control" id="teacherName" name="teacher_name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="roomNumber" class="form-label">Room Number</label>
+                            <input type="text" class="form-control" id="roomNumber" name="room_number">
+                        </div>
+                        <div class="mb-3">
+                            <label for="timeSlot" class="form-label">Time Slot</label>
+                            <input type="text" class="form-control" id="timeSlot" name="time_slot" placeholder="e.g., Monday 10:00 AM to 12:00 PM" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Subject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Subject Modal -->
+   
+</div>
+                
+                
+        </div>
+    </div>
+         <div class="tab-pane fade" id="profile" role="tabpanel">
+            <div class="container-fluid p-0 m-0">
+                <div class="row" style=" background-color: var(--header-bg)">
+                    <div class="col-1">
+                        {% comment %} <a href=""><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></a> {% endcomment %}
+                    </div>
+                    <div class="col-11">
+                        <h2 class="text-center text-white py-3" id="p-h2">Profile</h2>
+                    </div>
+                </div>
+                <div class="row" style="max-height: calc(100vh - 80px); overflow-y: auto; overflow-x: hidden; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+                    <div class="col-12 col-md-12 mt-2">
+                        <div class="text-center position-relative" id="profile-card">
+                            {% if request.user.userprofile.profile_image and request.user.userprofile.profile_image.name != '' %}
+                            <img src="{{ request.user.userprofile.profile_image.url }}" alt="Profile Image" width="80" height="80" style="border-radius: 50%;">
+                        {% else %}
+                            <i class="fas fa-user-circle fa-3x text-secondary mt-4" style="width: 80px; height: 80px; border-radius: 50%; "></i>
+                        {% endif %}
+                            <h3 id="profile-name">{{request.user.username}}</h3>
+                            <p id="profile-email">{{request.user.email}}</p>
+                            <p id="profile-department" >{{request.user.userprofile.department}}</p>
+                        
+                            <!-- Edit Icon in top-right corner -->
+                             {% if not request.session.is_guest %}
+                            <span class="position-absolute top-0 end-0 p-2">
+                                <i class="bi bi-pencil-square fs-4 " style="cursor: pointer; " data-bs-toggle="modal" data-bs-target="#editProfileModal"></i>
+                            </span>
+                            {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                        </div>
+                        <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                              <div class="modal-content">
+                                <form action="{% url 'update_profile' %}" method="POST" enctype="multipart/form-data">
+                                  {% csrf_token %}
+                                  <div class="modal-header">
+                                    <h5 class="modal-title" id="editProfileModalLabel">Edit Profile</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <input type="text" name="username" placeholder="Enter New Name" class="form-control mb-3" value="{{ request.user.username }}">
+                                    <input type="text" name="email" placeholder="Enter New Email" class="form-control mb-3" value="{{ request.user.email }}">
+                                    <input type="text" name="department" placeholder="Enter New Department" class="form-control mb-3" value="{{ request.user.userprofile.department }}">
+                                    <input type="file" name="profile_image" class="form-control mb-3">
+                                  </div>
+                                  <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                  </div>
+                                </form>
+                              </div>
+                            </div>
+                          </div>
+                </div>
+                <div class="row" >
+                    <div class="col-12">
+                        <h3 class="p-2 px-4">General Setting</h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-1"></div>
+                    <div class="col-11">
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-star-half-stroke fs-7 mx-3"></i><span class="fs-6">Light & Dark Mode</span>
+                            </div>
+                            <div class="px-3">
+                                <label class="switch">
+                                    <input type="checkbox" id="themeSwitch">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-bell fs-4 mx-3"></i><span class="fs-6">Notifications</span>
+                            </div>
+                            <div class="px-3">
+                                {% if not request.session.is_guest %}
+                                <a href="{% url 'notification' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                                {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-clock-rotate-left fs-4 mx-3 text-decoration-none"></i><span class="fs-6"><span class="fs-6">Meeting History</span>
+                            </div>
+                            <div class="px-3">
+                                {% if not request.session.is_guest %}
+                                <a href="{% url 'meeting' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                                 {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-key fs-4 mx-3"></i><span class="fs-6">Change Password</span>
+                            </div>
+                            <div class="px-3">
+                                 {% if not request.session.is_guest %}
+                                <a href="{% url 'changepassword' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                                 {% else %}
+                                 <p class="text-muted"></p>
+                                 {% endif %}
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="row" >
+                    <div class="col-12">
+                        <h3 class="p-2 px-4">Information</h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-1"></div>
+                    <div class="col-11">
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-mobile-screen-button fs-4 mx-3"></i><span class="fs-6">About App</span>
+                            </div>
+                            <div class="px-3">
+                                <a href="{% url 'AboutApp' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-clipboard-check fs-4 mx-3"></i><span class="fs-6">Privacy Policy</span>
+                            </div>
+                            <div class="px-3">
+                                <a href="{% url 'policy' %}"><i class="fa-solid fa-angle-right fs-2 mt-1 " style="color: var(--text-color);"></i></a>
+                            </div>
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+                            <div>
+                                <i class="fa-solid fa-share-nodes fs-4 mx-3 " ></i><span class="fs-6">Share App</span>
+                            </div>
+                            
+                        </div>
+                        <div class="py-3 d-flex justify-content-between">
+	                            <div>
+	                                <i class="fa-solid fa-right-from-bracket fs-4 mx-3 text-decoration-none"></i><a href="{% url 'logout' %}" class="text-decoration-none " style="color: var(--text-color);"><span class="fs-6">Logout</span></a>
+	                            </div>
+                            
+                        </div>
+                        
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+	    <nav class="navbar fixed-bottom" style="background-color: var(--header-bg)">
+        <ul class="nav nav-justified w-100" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active text-white" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" onclick="showAvatar()">
+                    <i class="bi bi-house-fill"></i><br>Home
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link text-white" id="progress-tab" data-bs-toggle="tab" data-bs-target="#progress" type="button" role="tab" onclick="hideAvatar()">
+                    <i class="bi bi-bar-chart"></i><br>Portal
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link text-white" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule" type="button" role="tab" onclick="hideAvatar()">
+                    <i class="bi bi-calendar"></i><br>Schedule
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link text-white" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" onclick="hideAvatar()">
+                    <i class="bi bi-person-circle"></i><br>Profile
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Rest of your HTML remains exactly the same -->
+
+   
+    
+    <!-- The main Three.js file -->
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/108/three.min.js'></script>
+    <!-- This brings in the ability to load custom 3D objects in the .gltf file format. Blender allows the ability to export to this format out the box -->
+    <script src='https://cdn.jsdelivr.net/gh/mrdoob/Three.js@r92/examples/js/loaders/GLTFLoader.js'></script>
+    <!-- partial -->
+    <script  src="{% static 'avatar/js/script.js' %}"></script>
+ <!-- Rest of your HTML remains exactly the same -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+   <script>
+// Theme switching functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const themeSwitch = document.getElementById('themeSwitch');
+    const body = document.body;
+
+    // Load saved theme preference
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark') {
+        body.classList.add('dark-mode');
+        if (themeSwitch) themeSwitch.checked = true;
+    }
+
+    // Theme switch toggle
+    if (themeSwitch) {
+        themeSwitch.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    }
+
+    // Notification handling
+    document.addEventListener('click', function(event) {
+        const notificationItem = event.target.closest('.notification-item');
+        if (notificationItem) {
+            event.preventDefault();
+            const notificationId = notificationItem.getAttribute('data-id');
+            const href = notificationItem.getAttribute('href');
+            fetch(`/home/?mark_as_read=${notificationId}`, {
+                method: 'GET',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                const badge = document.getElementById('notification-badge');
+                if (badge) {
+                    badge.textContent = data.unread_count > 0 ? data.unread_count : '';
+                    if (data.unread_count <= 0) badge.style.display = 'none';
+                }
+                window.location.href = href;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                window.location.href = href;
+            });
+        }
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const avatarImg = document.getElementById('talkingTom');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const speechSynthesis = window.speechSynthesis;
+
+    if (!SpeechRecognition || !speechSynthesis) {
+        console.log('Your browser does not support Speech Recognition or Speech Synthesis.');
+        if (voiceStatus) voiceStatus.textContent = 'Voice not supported in this browser.';
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+    let shouldListen = false;
+
+    function setStatus(text) {
+        if (voiceStatus) voiceStatus.textContent = text;
+    }
+
+    function startListening() {
+        shouldListen = true;
+        setStatus('Listening… (tap avatar to stop)');
+        try {
+            recognition.start();
+        } catch (e) {
+            // Can throw if already started; ignore.
+        }
+    }
+
+    function stopListening() {
+        shouldListen = false;
+        setStatus('Voice off (tap avatar to enable)');
+        try {
+            recognition.stop();
+        } catch (e) {}
+        try {
+            speechSynthesis.cancel();
+        } catch (e) {}
+    }
+
+    function setAvatarState(isTalking) {
+        avatarImg.src = isTalking 
+            ? "{% static 'Images/output.gif' %}"   // Talking animation
+            : "{% static 'Images/remove1.png' %}";     // Idle static image
+        console.log('Avatar state:', isTalking ? 'Talking' : 'Idle');
+    }
+
+    recognition.onstart = () => {
+        console.log('Listening...');
+        //setAvatarState(true);
+    };
+
+    recognition.onend = () => {
+        if (!shouldListen) return;
+        console.log('Restarting listening...');
+        //setAvatarState(false);
+        setTimeout(() => {
+            try {
+                recognition.start();
+            } catch (e) {}
+        }, 250);
+    };
+
+    recognition.onerror = (event) => {
+        console.error('Speech recognition error', event.error);
+        if (event && event.error) {
+            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                setStatus('Mic blocked. Allow microphone access, then tap avatar again.');
+                shouldListen = false;
+            } else if (event.error === 'network') {
+                setStatus('Speech service network error. Check internet connection.');
+            } else if (event.error === 'audio-capture') {
+                setStatus('No microphone found or it is in use by another app.');
+            } else {
+                setStatus(`Voice error: ${event.error}`);
+            }
+        } else {
+            setStatus('Voice error. Tap avatar to retry.');
+        }
+        //setAvatarState(false);
+    };
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[event.results.length - 1][0].transcript.trim();
+        console.log('Heard:', transcript);
+        setStatus(`Heard: "${transcript}"`);
+
+        // Set avatar to "talking" while fetching response
+        //setAvatarState(true);
+
+        fetch(`/api/Avatar/?input=${encodeURIComponent(transcript)}`)
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(data => {
+                const reply = data.reply || "I didn't understand that.";
+                console.log('Avatar says:', reply);
+
+                const utterance = new SpeechSynthesisUtterance(reply);
+                utterance.onend = () => {
+                   // setAvatarState(false); // Back to static after speaking
+                    if (shouldListen) setStatus('Listening… (tap avatar to stop)');
+                };
+                speechSynthesis.speak(utterance);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                setStatus('Error getting reply. Try again.');
+                //setAvatarState(false);
+            });
+    };
+
+    // Autoplay restrictions often block starting mic on page load.
+    // Start/stop on a user gesture instead.
+    if (avatarImg) {
+        avatarImg.style.cursor = 'pointer';
+        avatarImg.addEventListener('click', () => {
+            if (shouldListen) stopListening();
+            else startListening();
+        });
+    } else {
+        setStatus('Voice UI missing (avatar not found).');
+    }
+});
+</script>
+
+<script>
+// Semester selection and timetable updates
+document.addEventListener('DOMContentLoaded', function() {
+    const semesterSelect = document.getElementById('semesterSelect');
+    const semesterSelectModal = document.getElementById('semesterSelectModal');
+    const newSemesterField = document.getElementById('newSemesterField');
+    const subjectTableBody = document.getElementById('subjectTableBody');
+    const ongoingLecture = document.getElementById('ongoingLecture');
+    const upcomingLecture = document.getElementById('upcomingLecture');
+    const semesterTitle = document.getElementById('semesterTitle');
+
+    if (semesterSelectModal) {
+        semesterSelectModal.addEventListener('change', function() {
+            newSemesterField.style.display = this.value === 'new' ? 'block' : 'none';
+        });
+    }
+
+    if (semesterSelect) {
+        semesterSelect.addEventListener('change', function() {
+            const semesterId = this.value;
+            if (semesterId) {
+                fetch(`/home/?semester_id=${semesterId}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(response => response.json())
+                    .then(data => {
+                        semesterTitle.textContent = data.semester ? `Time Table - Semester ${data.semester.number}` : 'No Semester Selected';
+
+                        subjectTableBody.innerHTML = data.all_subjects.length > 0 
+                            ? data.all_subjects.map(subject => `
+                                <tr class="text-center">
+                                    <td>${subject.name}</td>
+                                    <td>${subject.code}</td>
+                                    <td>${subject.teacher_name || 'N/A'}</td>
+                                    <td>${subject.room_number || 'N/A'}</td>
+                                    <td>${subject.time_slot}</td>
+                                </tr>`).join('')
+                            : '<tr><td colspan="5" class="text-center text-muted">No subjects available.</td></tr>';
+
+                        ongoingLecture.innerHTML = data.ongoing_subjects.length > 0 
+                            ? data.ongoing_subjects.map(subject => `
+                                <p class="mb-0">${subject.name} <small class="text-muted">(${subject.time_slot}) - ${subject.teacher_name || 'N/A'} in ${subject.room_number || 'N/A'}</small></p>`).join('')
+                            : '<p class="mb-0 text-muted">No ongoing lectures.</p>';
+
+                        upcomingLecture.innerHTML = data.upcoming_subjects.length > 0 
+                            ? data.upcoming_subjects.map(subject => `
+                                <p class="mb-0">${subject.name} <small class="text-muted">(${subject.time_slot}) - ${subject.teacher_name || 'N/A'} in ${subject.room_number || 'N/A'}</small></p>`).join('')
+                            : '<p class="mb-0 text-muted">No upcoming lectures.</p>';
+                    })
+                    .catch(error => console.error('Error fetching subjects:', error));
+            }
+        });
+    }
+});
+</script>
+
+<!-- <script>
+// Avatar visibility toggle
+function hideAvatar() {
+    setTimeout(() => playOnClick(6), 1000);
+    setTimeout(() => {
+        document.getElementById('c').style.display = 'none';
+        console.log('Avatar hidden');
+    }, 3000);
+}
+
+function showAvatar() {
+    document.getElementById('c').style.display = 'block';
+    console.log('Avatar shown');
+}
+</script>
+ <script>
+        setTimeout(() => {
+            const progressTab = document.getElementById('progress');
+            progressTab.click();
+            console.log('Progress tab clicked');
+        },   1000);
+</script> -->
+</body>
+</html>

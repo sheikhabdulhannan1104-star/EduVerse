@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+{% load static %}
+{% load pwa %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    {% progressive_web_app_meta %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(rgba(207, 203, 203, 0.548), rgba(203, 200, 200, 0.776)), 
+            url("Images/ivy-background.jpg") no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        /* Overlay with fade-in animation */
+        .overlay-container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            /* box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); */
+            max-width: 400px;
+            width: 100%;
+            animation: slideIn 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .form-control {
+            border-radius: 25px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #sign {
+            border-radius: 25px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* Button animation on hover */
+        #sign:hover {
+            transform: scale(1.05);
+            {% comment %} box-shadow: 0 5px 20px rgba(255, 191, 0, 0.6); {% endcomment %}
+        }
+
+        .login-link {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .login-link a {
+            color: #ffb300;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 576px) {
+            .overlay-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0;">
+   
+    <div class="overlay-container text-center">
+        <div class="text-center mb-3">
+            <img src="{% static 'Images/ivy-logo.png' %}"   alt="IVY Logo" style="max-width: 200px; width: 100%; height: auto; max-height: 80px; object-fit: contain; margin-top: 10px;">
+        </div>
+        {% include 'includes/messages.html' %}
+        <form action="" method="post">
+           
+            {% csrf_token %}
+            <h1 class="text-dark mb-2">Login</h1>
+            <p class="text-center text-muted fw-bold mb-4">Glad to See You Again</p>
+            <div class="mb-3 text-start">
+                <label for="Username" class="text-dark px-2">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="mb-3 text-start position-relative">
+                <label for="Password" class="text-dark px-2">Password</label>
+                <input type="password" name="password" class="form-control my-password" required>
+                <span class="fas toggle-password fa-eye-slash position-absolute" style="top: 55%; right: 15px; cursor: pointer;"></span>
+            </div>
+            
+            <button type="submit" class="btn  w-100 fw-bold d-flex align-items-center justify-content-center gap-2"  style="background-color: rgb(20, 11, 73); color:white;" id="sign">
+                <i class="bi bi-box-arrow-in-right fs-4 text-white"></i> Login
+            </button>
+        </form>
+        <p class="login-link mt-3  text-center" >Don't have an account? <a href="{% url 'register' %}"  style="color: rgb(20, 11, 73); ">Register</a></p>
+   <form action="{% url 'guest_login' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-secondary mt-3 w-100 fw-bold">
+        <i class="fas fa-user-secret"></i> Continue as Guest
+    </button>
+</form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).on('click', '.toggle-password', function() {
+            $(this).toggleClass('fa-eye fa-eye-slash');
+            let input = $(this).siblings('input');
+            if (input.attr('type') === 'password') {
+                input.attr('type', 'text');
+            } else {
+                input.attr('type', 'password');
+            }
+        });
+        
+    </script>
+</body>
+</html>

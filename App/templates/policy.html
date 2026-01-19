@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Policy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="row" style="background-color: var(--header-bg)">
+            <div class="col-2">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i>
+                </a>
+            </div>
+            <div class="col-10">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <h2 class="text-center text-white py-3" id="p-h5">Privacy Policy</h2>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-1 p-4" style="max-height: calc(100vh - 80px); overflow-y: auto; overflow-x: hidden;">
+      
+
+        <!-- Privacy Policy Section -->
+        <div class="card  border-0 rounded-3 p-4 mt-4">
+            <h4 class="text-center mb-3">Privacy Policy</h4>
+            <p class="fs-5">
+                EduVerse is committed to protecting the privacy of its users. The privacy policy outlines how user data is collected, used, and protected.
+            </p>
+            <p class="fs-5"><strong>Data Collection:</strong> EduVerse collects data necessary for the operation of the app, including user-provided information during registration and usage data for improving the service.</p>
+            <p class="fs-5"><strong>Data Use:</strong> Collected data is used to personalize user experiences, enhance the app's functionality, and communicate relevant updates and information.</p>
+            <p class="fs-5"><strong>Data Sharing:</strong> EduVerse does not share personal information with third parties without user consent, except as required by law or to protect the rights, property, or safety of EduVerse, its users, or the public.</p>
+            <p class="fs-5"><strong>Data Security:</strong> The app employs industry-standard security measures, including data encryption and secure access controls, to safeguard user data against unauthorized access and breaches.</p>
+            <p class="fs-5"><strong>User Rights:</strong> Users have the right to access, correct, and delete their personal data. Users can also withdraw consent for data processing at any time.</p>
+        </div>
+
+        <!-- Terms of Use Section -->
+        <div class="card shadow-lg border-0 rounded-3 p-4 mt-4">
+            <h4 class="text-center mb-3">Terms of Use</h4>
+            <p class="fs-5">
+                The terms of use for the EduVerse app establish the rules and guidelines for using the service. Key points include:
+            </p>
+            <p class="fs-5"><strong>Account Responsibility:</strong> Users are responsible for maintaining the confidentiality of their account credentials and are liable for all activities that occur under their account.</p>
+            <p class="fs-5"><strong>Compliance with Laws:</strong> Users must use the app in compliance with all applicable laws and regulations.</p>
+            <p class="fs-5"><strong>Intellectual Property:</strong> EduVerse and its content are protected by copyright and trademark laws. Users may not use any part of the app for commercial purposes without explicit permission.</p>
+            <p class="fs-5"><strong>Termination:</strong> EduVerse reserves the right to terminate user accounts for violation of the terms of use or for any other reason at its discretion.</p>
+            <p class="fs-5"><strong>Updates:</strong> The terms of use and privacy policy are subject to change, and users are encouraged to review these documents periodically for updates.</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeSwitch = document.getElementById('themeSwitch');
+        const body = document.body;
+
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeSwitch.checked = true;
+        }
+
+        // Theme switch event listener
+        themeSwitch.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    });
+</script>
+</html>

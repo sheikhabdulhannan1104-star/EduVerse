@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="vh-100" style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+    <div class="container-fluid">
+        <div class="row" style="background-color: rgb(20, 11, 73);">
+            <div class="col-2">
+                <a href="{% url 'Audit' %}" class="text-decoration-none">
+                    <span><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white"></i></span>
+                </a>
+            </div>
+            <div class="col-10">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <h2 class="text-center text-white py-3" id="p-h5">Subject List</h2>
+                </a>
+            </div>
+        </div>
+
+        <!-- Form starts here -->
+        <form method="POST" action="{% url 'submit_subjects' %}">
+            {% csrf_token %}
+            <div class="container mt-5" style="max-height: calc(100vh - 80px); overflow-y: auto; overflow-x: hidden;">
+                <div class="accordion" id="csAccordion">
+
+                    <!-- Major Subject List -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingCS">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCS1" aria-expanded="true" aria-controls="collapseCS">
+                                Major Subject List
+                            </button>
+                        </h2>
+                        <div id="collapseCS1" class="accordion-collapse collapse" aria-labelledby="headingCS" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <div class="container-fluid mt-3">
+                                        <div class="row">
+                                            <h3 class="text-center">Core Courses</h3>
+                                            <div class="col-6">
+                                                <input type="checkbox" name="subjects" value="Comp 102" class="mx-2 px-2" /><span>Comp 102</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 111" class="mx-2 px-2" /><span>Comp 111</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 113" class="mx-2 px-2" /><span>Comp 113</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 200" class="mx-2 px-2" /><span>Comp 200</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 206" class="mx-2 px-2" /><span>Comp 206</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 213" class="mx-2 px-2" /><span>Comp 213</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 220" class="mx-2 px-2" /><span>Comp 220</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 300" class="mx-2 px-2" /><span>Comp 300</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 301" class="mx-2 px-2" /><span>Comp 301</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 302" class="mx-2 px-2" /><span>Comp 302</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 303" class="mx-2 px-2" /><span>Comp 303</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 311" class="mx-2 px-2" /><span>Comp 311</span><br />
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="checkbox" name="subjects" value="Comp 360" class="mx-2 px-2" /><span>Comp 360</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 401" class="mx-2 px-2" /><span>Comp 401</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 410" class="mx-2 px-2" /><span>Comp 410</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 421" class="mx-2 px-2" /><span>Comp 421</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 451" class="mx-2 px-2" /><span>Comp 451</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 497A" class="mx-2 px-2" /><span>Comp 497A</span><br />
+                                                <input type="checkbox" name="subjects" value="Comp 497B" class="mx-2 px-2" /><span>Comp 497B</span><br />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Elective Subject List -->
+                    <div class="accordion-item mt-2">
+                        <h2 class="accordion-header" id="headingCS">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCS2" aria-expanded="true" aria-controls="collapseCS">
+                                Elective Subject List
+                            </button>
+                        </h2>
+                        <div id="collapseCS2" class="accordion-collapse collapse" aria-labelledby="headingCS" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <div class="container mt-3">
+                                        <div class="row">
+                                            <h3 class="text-start">Elective Subject</h3>
+                                            <div class="col-6">
+                                                <input type="checkbox" name="subjects" value="CSCS 1" class="mx-2 px-2" /><span>CSCS 1</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 2" class="mx-2 px-2" /><span>CSCS 2</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 3" class="mx-2 px-2" /><span>CSCS 3</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 4" class="mx-2 px-2" /><span>CSCS 4</span><br />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supportive Subject List -->
+                    <div class="accordion-item mt-2">
+                        <h2 class="accordion-header" id="headingCS">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCS3" aria-expanded="true" aria-controls="collapseCS">
+                                Supportive Subject List
+                            </button>
+                        </h2>
+                        <div id="collapseCS3" class="accordion-collapse collapse" aria-labelledby="headingCS" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <div class="container mt-3">
+                                        <div class="row">
+                                            <h3 class="text-start">Supportive Subject</h3>
+                                            <div class="col-6">
+                                                <input type="checkbox" name="subjects" value="MATH 111" class="mx-2 px-2" /><span>MATH 111</span><br />
+                                                <input type="checkbox" name="subjects" value="STAT 115" class="mx-2 px-2" /><span>STAT 115</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 105" class="mx-2 px-2" /><span>CSCS 105</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 201" class="mx-2 px-2" /><span>CSCS 201</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 202" class="mx-2 px-2" /><span>CSCS 202</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 203" class="mx-2 px-2" /><span>CSCS 203</span><br />
+                                                <input type="checkbox" name="subjects" value="CSCS 320" class="mx-2 px-2" /><span>CSCS 320</span><br />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Education -->
+                    <div class="accordion-item mt-2">
+                        <h2 class="accordion-header" id="headingCS">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCS4" aria-expanded="true" aria-controls="collapseCS">
+                                General Education
+                            </button>
+                        </h2>
+                        <div id="collapseCS4" class="accordion-collapse collapse" aria-labelledby="headingCS" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <div class="container mt-3">
+                                        <div class="row">
+                                            <h4 class="text-start">General Education</h4>
+                                            <div class="col-10">
+                                                <input type="checkbox" name="subjects" value="UNIV 100" class="mx-2 px-2" /><span>UNIV 100</span><br />
+                                                <input type="checkbox" name="subjects" value="URDU 101" class="mx-2 px-2" /><span>URDU 101</span><br />
+                                                <input type="checkbox" name="subjects" value="WRCM 101" class="mx-2 px-2" /><span>WRCM 101</span><br />
+                                                <input type="checkbox" name="subjects" value="WRCM 102" class="mx-2 px-2" /><span>WRCM 102</span><br />
+                                               <input type="checkbox" name="subjects" value="ISL 101" class="mx-2 px-2" /><span>ISL 101</span><br />
+                                                 <input type="checkbox" name="subjects" value="CRST 152" class="mx-2 px-2" /><span>CRST 152</span><br />
+                                                    <input type="checkbox" name="subjects" value="PKST 101" class="mx-2 px-2" /><span>PKST 101</span><br />
+                                               <H4>Humanities Course</H4>
+                                                
+                                                <input type="checkbox" name="subjects" value="CRST 152" class="mx-2 px-2" /><span>CRST 152</span><br />
+                                                <input type="checkbox" name="subjects" value="PHIL 101" class="mx-2 px-2" /><span>PHIL 101</span><br />
+                                                <input type="checkbox" name="subjects" value="MCOM 101" class="mx-2 px-2" /><span>MCOM 101</span><br />
+                                                <input type="checkbox" name="subjects" value="ENGL 101" class="mx-2 px-2" /><span>ENGL 101</span><br />
+                                                <input type="checkbox" name="subjects" value="HISM 101" class="mx-2 px-2" /><span>HISM 101</span><br />
+                                                <input type="checkbox" name="subjects" value="MUSC 101" class="mx-2 px-2" /><span>MUSC 101</span><br />
+                                                 <input type="checkbox" name="subjects" value="PKST 101" class="mx-2 px-2" /><span>PKST 101</span><br />
+                                                <input type="checkbox" name="subjects" value="FOREIGN LANGUAGE 101" class="mx-2 px-2" /><span>FOREIGN LANGUAGE 101</span><br/>
+                                                 <H4>SOCIAL SCIENCE</H4>
+                                                <input type="checkbox" name="subjects" value="SOCL 100" class="mx-2 px-2" /><span>SOCL 100</span><br />
+                                                <input type="checkbox" name="subjects" value="PSYC 100" class="mx-2 px-2" /><span>PSYC 100</span><br />
+                                                <input type="checkbox" name="subjects" value="GEOG 100" class="mx-2 px-2" /><span>GEOG 100</span><br />
+                                                <input type="checkbox" name="subjects" value="PLSC 100" class="mx-2 px-2" /><span>PLSC 100</span><br />
+                                                <input type="checkbox" name="subjects" value="ECON 100" class="mx-2 px-2" /><span>ECON 100</span><br />
+                                                <input type="checkbox" name="subjects" value="EDUC 100" class="mx-2 px-2" /><span>EDUC 100</span><br />
+                                                <input type="checkbox" name="subjects" value="BUSN 100" class="mx-2 px-2" /><span>BUSN 100</span><br />
+
+                                                </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary px-5">Submit</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+     document.addEventListener('DOMContentLoaded', function() {
+            const themeSwitch = document.getElementById('themeSwitch');
+            const body = document.body;
+            
+            // Check for saved theme preference
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeSwitch.checked = true;
+            }
+            
+            // Theme switch event listener
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Theme switch code (keep your existing code here)
+    
+    // Form submission handler
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Define required subjects by category
+        const requiredSubjects = {
+            'Core Courses': ['Comp 102', 'Comp 111', 'Comp 113', 'Comp 200', 'Comp 206', 
+                           'Comp 213', 'Comp 220', 'Comp 300', 'Comp 301', 'Comp 302', 
+                           'Comp 303', 'Comp 311', 'Comp 360', 'Comp 401', 'Comp 410', 
+                           'Comp 421', 'Comp 451', 'Comp 497A', 'Comp 497B'],
+            'Supportive Subject': ['MATH 111', 'STAT 115', 'CSCS 105', 'CSCS 201', 
+                                  'CSCS 202', 'CSCS 203', 'CSCS 320'],
+            'General Education': [
+  // General Education
+  "UNIV 100",
+  "URDU 101",
+  "WRCM 101",
+  "WRCM 102",
+
+  // Humanities Course
+  "ISL 101",
+  "CRST 152",
+  "PHIL 101",
+  "MCOM 101",
+  "ENGL 101",
+  "HISM 101",
+  "MUSC 101",
+  "PKST 101",
+  "FOREIGN LANGUAGE 101",
+
+  // Social Science
+  "SOCL 100",
+  "PSYC 100",
+  "GEOG 100",
+  "PLSC 100",
+  "ECON 100",
+  "EDUC 100",
+  "BUSN 100"
+],
+            'Elective Subject': ['CSCS 1', 'CSCS 2', 'CSCS 3', 'CSCS 4'],
+        };
+        
+        // Get checked subjects
+        const checkedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked'))
+                                   .map(el => el.value);
+        
+        // Find missing subjects by category
+        const missingSubjects = {};
+        let totalMissing = 0;
+        
+        for (const [category, subjects] of Object.entries(requiredSubjects)) {
+            const missing = subjects.filter(subject => !checkedSubjects.includes(subject));
+            if (missing.length > 0) {
+                missingSubjects[category] = missing;
+                totalMissing += missing.length;
+            }
+        }
+        
+        // If no missing subjects, show success message
+        if (totalMissing === 0) {
+            Swal.fire({
+                title: 'Degree Audit Complete',
+                html: '<div style="text-align: center;"><i class="fas fa-check-circle" style="color: green; font-size: 48px; margin-bottom: 20px;"></i><h4>Congratulations!</h4><p>Your degree has been successfully audited.</p></div>',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#28a745',
+                width: '600px'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Submit the form after user clicks OK
+                    form.submit();
+                }
+            });
+            return;
+        }
+        
+        // Prepare the alert message for missing subjects
+        let message = '<div style="text-align: left;">';
+        message += '<h4>Your degree cannot be audited because you are missing required subjects:</h4><ul>';
+        
+        for (const [category, subjects] of Object.entries(missingSubjects)) {
+            message += `<li><strong>${category}:</strong><ul>`;
+            subjects.forEach(subject => {
+                message += `<li>${subject}</li>`;
+            });
+            message += '</ul></li>';
+        }
+        
+        message += '</ul><p>Please select all required subjects to proceed with the audit.</p></div>';
+        
+        // Show SweetAlert for missing subjects
+        Swal.fire({
+            title: 'Missing Required Subjects',
+            html: message,
+            icon: 'error',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#3085d6',
+            width: '700px'
+        });
+    });
+});
+</script>
+</body>
+</html>

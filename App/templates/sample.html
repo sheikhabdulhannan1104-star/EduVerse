@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Talking Tom - Auto Listening and Talking</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding-top: 50px;
+        }
+        #talkingTom {
+            max-width: 300px;
+            height: 400px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Talking Tom - Voice Activated</h1>
+
+<img src="{% static 'Images/screen.gif' %}" 
+     id="talkingTom" 
+     alt="Talking Tom">
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tomImage = document.getElementById('talkingTom');
+
+    // Web Speech API setup
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const speechSynthesis = window.speechSynthesis;
+
+    if (!SpeechRecognition || !speechSynthesis) {
+        alert('Your browser does not support Speech Recognition or Speech Synthesis.');
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        console.log('Listening...');
+    };
+
+    recognition.onend = () => {
+        console.log('Restarting listening...');
+        recognition.start();  // Auto-restart listening
+    };
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[event.results.length - 1][0].transcript.trim();
+        console.log('Heard:', transcript);
+
+        // Show Talking Tom speaking animation
+        tomImage.src = "{% static 'Images/screen.gif' %}";
+
+        // Speak back the same words
+        const utterance = new SpeechSynthesisUtterance(transcript);
+        speechSynthesis.speak(utterance);
+
+        // Switch back to idle after speaking
+        utterance.onend = () => {
+            tomImage.src = "{% static 'Images/screen.gif' %}";
+        };
+    };
+
+    // Start listening immediately on page load
+    recognition.start();
+});
+</script>
+
+</body>
+</html>

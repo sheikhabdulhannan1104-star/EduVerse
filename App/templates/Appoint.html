@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" style="height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- <link rel="stylesheet" href="Lesson/bootstrap.css"> -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body style="overflow: hidden; height: 100vh; width: 100vw; margin: 0; padding: 0; background: linear-gradient(rgba(220, 214, 214, 0.587), rgba(236, 223, 223, 0.779)), url('{% static 'Images/ivy-background.jpg' %}') no-repeat center center/cover;">
+     <div class="container-fluid">
+         <div class="row" style="background-color: var(--header-bg)">
+                    <div class="col-2">
+                        <a href="/home/#progress" class="text-decoration-none"><span><i class="fa-solid fa-angle-left fs-2 mt-4 px-3 text-white "></i></span></a>
+                    </div>
+                    <div class="col-10">
+                      <a href="{% url 'home' %}" class="text-decoration-none"><h2 class="text-center text-white py-3" id="p-h5">Appointment</h2></a>  
+                    </div>    
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <form method="get">
+                            <div class="input-group mx-2 mb-2 py-3">
+                                <input type="text" name="search" class="form-control py-2" placeholder="Search Faculty" value="{{ search_query }}">
+                                <span class="input-group-text bg-white border-start-0" id="search-icon">
+                                    <button type="submit" style="border: none; background: none;">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                    
+                </div>
+
+                <div class="row" style="max-height: calc(100vh - 150px); overflow-y: auto; overflow-x: hidden;">
+                    {% for teacher in faculty %}
+                    <div class="col-12">
+                        <div class="d-flex">
+                            <div>
+                                {% if teacher.photo %}
+                                    <img src="{{ teacher.photo.url }}" class="img-fluid rounded-circle mx-2" width="70px" alt="{{ teacher.name }}">
+                                {% else %}
+                                    <img src="{% static 'Images/default-teacher.png' %}" class="img-fluid rounded-circle mx-2" width="70px" alt="Teacher">
+                                {% endif %}
+                            </div>
+                            <div style="line-height: 1;">
+                                <p>Name: {{ teacher.name }}</p>
+                                <p>Title: {{ teacher.title }}</p>
+                                <p>Office Room: {{ teacher.office_room }}</p>
+                                <p>Email:</p>
+                                <p style="word-break: break-all;">{{ teacher.email }}</p>
+                                <p>Available Time: {{ teacher.available_time }}</p>
+                                {% if not request.session.is_guest %}
+                                    <a href="{% url 'consult' teacher.slug %}" class="btn btn-primary px-5 mb-2">Consult</a>
+                                {% else %}
+                                    <p class="text-muted">Guest users cannot book appointments.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <hr>
+                    </div>
+                    {% empty %}
+                    <p>No faculty members found.</p>
+                    {% endfor %}
+                </div>
+               
+                
+
+        
+       
+     </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Theme switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeSwitch = document.getElementById('themeSwitch');
+            const body = document.body;
+            
+            // Check for saved theme preference
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeSwitch.checked = true;
+            }
+            
+            // Theme switch event listener
+            themeSwitch.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Your existing notification script
+            document.addEventListener('click', function (event) {
+                if (event.target.closest('.notification-item')) {
+                    event.preventDefault();
+                    const notificationItem = event.target.closest('.notification-item');
+                    const notificationId = notificationItem.getAttribute('data-id');
+                    const href = notificationItem.getAttribute('href');
+
+                    fetch(`/home/?mark_as_read=${notificationId}`, { 
+                        method: 'GET',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const badge = document.getElementById('notification-badge');
+                        if (badge) {
+                            if (data.unread_count > 0) {
+                                badge.textContent = data.unread_count;
+                            } else {
+                                badge.style.display = 'none';
+                            }
+                        }
+                        window.location.href = href;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        window.location.href = href;
+                    });
+                }
+            });
+        });
+    </script>
+   
+</body>
+</html>
